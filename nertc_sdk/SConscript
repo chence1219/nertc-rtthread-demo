@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+# nertc_sdk/SConscript
+from building import *
+import os
+
+cwd = GetCurrentDir()
+
+# 新的目录结构只有头文件和库文件
+CPPPATH = [os.path.join(cwd, 'include')]
+
+# 库文件名称
+lib_name = 'nertc_sdk'
+if GetDepend('KERNEL_BAREMETAL'):
+    lib_name += 'bare'
+
+lib_file = os.path.join(cwd, 'lib' + lib_name + '.a')
+
+dependencies = ['AIC_LVGL_SPI_EXTEND_DEMO']
+
+# 直接链接静态库，不需要编译源码
+src = []
+group = DefineGroup('nertc-sdk', src, depend=dependencies, 
+                    CPPPATH=CPPPATH,
+                    LIBS=[lib_name], 
+                    LIBPATH=[cwd])
+
+Return('group')
